@@ -24,6 +24,31 @@ Read `/hyperframes` first for the render contract; this file holds only what is 
 - Use Python 3.11 venvs in the scratchpad (`uv venv -p 3.11`); run scripts with `python -I`.
 - Background "wait then run" loops: never `pgrep -f "<pattern>"` with a pattern that also appears in the waiting command itself. It matches itself and waits forever (cost us ~20 min). Wait on a PID or an output file instead, or just run jobs one after another.
 
+## Script structure: Minto Pyramid (required for every episode, from ep07 on)
+Vinit's rule: every video follows Barbara Minto's Pyramid Principle. **Answer first, then the reasoning.** Write the pyramid before any VO line, in `PYRAMID.md` (template: `PYRAMID_TEMPLATE.md` in this skill), and build the script from it.
+
+**The pyramid**
+- **Answer (apex):** the episode's main point in one sentence: a recommendation or a claim, not a topic ("Put static content first, and prefix caching computes your system prompt once", not "About prefix caching").
+- **Key points (3–5):** each one answers the "why?" or "how?" the answer raises (vertical logic). They must be **MECE**: no overlap, no gaps. They must also be **the same kind of idea**, ordered by time (steps), structure (parts), or importance (biggest first) (horizontal logic). Say which ordering you used.
+- **Evidence:** under each key point, the facts, numbers and examples from the source, never invented.
+
+**SCQA opening.** It maps onto the series opening, which stays: hook → name card → recap.
+| Beat | Job | Where |
+| --- | --- | --- |
+| **C**omplication (as the hook) | what goes wrong or changed, in one tense line on frame 0 | hook scene |
+| (name card) | "Hi, I'm Vineeth…" | intro scene |
+| **S**ituation | the context everyone agrees on, usually the previous episode's point | recap scene |
+| **Q**uestion | the question the complication raises, said and shown as a title | its own short scene |
+| **A**nswer | the apex sentence, said within the first ~20 s and shown as an answer card | its own scene |
+
+**Body and close**
+- One scene, or a short group of scenes, per key point, in the pyramid's order. Each opens on the point stated as a claim (title), then shows its evidence.
+- A small **pyramid map** (apex plus 3–5 boxes) is the series navigation device. It appears after the Answer and returns at each key point with that box lit, so the viewer always knows where they are. Keep it small and inside the 168–1330 px band; it's a map, not a docked logo.
+- **Close:** restate the answer in one line (the "so what"), then the end card for the next episode.
+- Checks before writing lines: Does every key point answer the apex's why/how? Is any point overlapping another (not ME) or missing (not CE)? Are there 3–5 points at each level? Is the answer said before the first key point?
+
+**Example (architecture proposal):** Answer: "Move inference to vLLM on our own GPUs." → Why: 40% cheaper · lower p95 latency · no vendor lock-in → Evidence: a benchmark for each.
+
 ## Voiceover: stock male narrator (decided after ep00)
 **Don't clone Vinit's voice.** He tried it (Chatterbox, several settings) and it didn't sound good; he asked for a default male voice.
 Use **Kokoro** (Apache-2.0, PyPI `kokoro>=0.9.4`, weights `hexgrad/Kokoro-82M`), voice **`am_michael`**, speed **0.95** (`scripts/kokoro_vo.py`). It runs in seconds on CPU, and the shared `en_core_web_sm` download works.
@@ -50,8 +75,9 @@ Chatterbox (MIT) via `scripts/clone_voice.py`: the raw sample is never committed
 
 ## Episode log
 - **ep00** series intro (storyline A, endless zoom). **ep01** Chapter 0: Inference (A + B + C mix: stall → stack rebuilds → runtime stack → six dials). **ep02** Batching (grid + bus hook + two clocks, 80 s). **ep03** Continuous batching, in depth (padded grid → 693 → ragged row → block-diagonal mask → token budget M, 83 s). **ep04** Asynchronous batching (kitchen hook → CPU/GPU lanes → streams/events → slots A/B → carry-over → two stopwatches, 85 s; source: HF blog continuous_async). **ep05** Caching overview (barista hook → three-floor building KV/prefix/semantic → use-case table, 86 s). Caching is a mini-series from one article (Machine Learning Mastery, Bala Priya C): **ep06 KV caching** (done, 73 s: re-read hook → Q/K/V → attention → recompute vs load 99), **ep07 prefix caching**, **ep08 semantic caching**, one concept each, with the plan in `videos/ep05-caching/STORYLINES.md`. After that come quantization, speculation, parallelism and disaggregation.
-- When Vinit just says "go" for a planned episode, skip the storyline round: build the usual mix (question hook, mechanism spine, before/after split ending) and send the render.
+- When Vinit just says "go" for a planned episode, skip the storyline round: write PYRAMID.md, build the usual mix (complication hook, answer card, one scene group per key point with the pyramid map, answer restated) and send the render.
 - Long sources become mini-series: a high-level overview episode first, then one concept per episode (Vinit's rule from ep05).
+- Storylines still differ in device, form and look, but every storyline uses the same Minto pyramid (above). Write the apex and key points into STORYLINES.md once, above the options.
 - Vinit tends to answer "Mix" to the three storylines: keep the clearest one as the spine, the most visual opener as the hook, and the bold one as the ending.
 - **Episode opening (Vinit's rule from ep01):** hook → his intro (same name card as ep00: photo, "Vinit", "Sr AI Architect · Tech Lead", spoken "Hi, I'm Vineeth, a senior AI architect and tech lead.") → a 2–3 s recap of the previous episode → the topic. Budget ~10 s for these three.
 - The name reads cleanest at speed 0.95: at 1.04 whisper heard "Vanith", so generate the name line at 0.95 even when the rest runs faster.
