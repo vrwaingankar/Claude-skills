@@ -49,7 +49,14 @@ Vinit's rule: every video follows Barbara Minto's Pyramid Principle. **Answer fi
 
 **Example (architecture proposal):** Answer: "Move inference to vLLM on our own GPUs." → Why: 40% cheaper · lower p95 latency · no vendor lock-in → Evidence: a benchmark for each.
 
-## Voiceover: stock male narrator (decided after ep00)
+## Voiceover: Vinit's own recordings (from Dec 2026)
+Vinit records every episode himself, reading `videos/RECORDING_SCRIPTS.md` (the Minto-format scripts for Ep 0–8). He sends one `.m4a` per episode, with ~1 s of silence at the start and ~1 s pauses between numbered lines.
+- Never commit the raw recording. Put the cleaned voice in `assets/vo.m4a`.
+- Split on the pauses (ffmpeg `silencedetect`), trim each line, transcribe each line on its own to check it against the script and get word times, then rebuild with `build_vo.py`-style gaps and `loudnorm=I=-16:TP=-1.5:LRA=9`. Keep his natural pace: no tempo changes beyond ±3%.
+- If a line is missing or garbled, ask him to re-record just that line. Never patch it with TTS.
+- Kokoro (below) is now only the fallback and the scratch voice for timing drafts.
+
+## Voiceover: stock male narrator (fallback; series voice ep01–ep06)
 **Don't clone Vinit's voice.** He tried it (Chatterbox, several settings) and it didn't sound good; he asked for a default male voice.
 Use **Kokoro** (Apache-2.0, PyPI `kokoro>=0.9.4`, weights `hexgrad/Kokoro-82M`), voice **`am_michael`**, speed **0.95** (`scripts/kokoro_vo.py`). It runs in seconds on CPU, and the shared `en_core_web_sm` download works.
 
