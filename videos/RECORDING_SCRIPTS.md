@@ -1,4 +1,4 @@
-# Recording scripts: Ep 0 – Ep 8 (Minto Pyramid format)
+# Recording scripts: Ep 0 – Ep 8 + Bonus (Minto Pyramid format)
 
 Every episode follows the same shape: **Hook (complication) → Intro → Situation → Question → Answer → 3–4 key points → Close**.
 The answer always comes before the reasoning.
@@ -121,3 +121,16 @@ The answer always comes before the reasoning.
 8. **3 · Run it in production:** In production, use a vector database like Pinecone, Weaviate or pgvector, with a time-to-live so stale answers expire.
 9. **4 · When it's worth it:** It adds an embedding and a search to every request, so it only pays off at high volume with repeated questions, like FAQs and support bots.
 10. **Close:** KV caching always runs, prefix caching is the first win, and semantic caching sits on top when your traffic repeats itself. Next episode: quantization. Follow so you don't miss it.
+
+## Bonus — Why temperature zero still isn't deterministic
+1. **C (hook):** Same prompt. Temperature zero. Same seed. A different answer.
+2. **Intro:** Hi, I'm Vineeth, a senior AI architect and tech lead.
+3. **S:** Temperature zero is supposed to make a model deterministic: it always picks the most likely next token.
+4. **C:** Yet send the same prompt twice to a busy server, and the output can change.
+5. **Q:** So where does the randomness come from?
+6. **A:** Batching. Your result depends on which other requests it's batched with, and the fix is batch-invariant kernels.
+7. **1 · Not the usual suspect:** The common answer is floating point plus GPU parallelism: a plus b, plus c, isn't always a, plus b plus c. True, but incomplete. A GPU can work in parallel and still put the brackets in the same place every time.
+8. **2 · The real culprit:** The clue: on an isolated machine, the output was reproducible. With many users at once, it wasn't. Servers batch requests, and a different batch shape can pick different kernels, tile sizes or split-K strategies. That moves the brackets, and changes the order the numbers are added.
+9. **3 · Tiny difference, different token:** When two tokens score almost the same, that tiny difference can flip which one is picked, and the rest of the answer goes a different way.
+10. **4 · The fix:** Make three core operations batch-invariant: RMSNorm, matrix multiplication and attention. They always add in the same order, so your request gets identical results, no matter how many others share the batch.
+11. **Close:** Deterministic output is about batch invariance, not just temperature. This research is by Horace He and Thinking Machines Lab. Follow for more.
