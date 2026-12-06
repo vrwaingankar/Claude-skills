@@ -1,0 +1,59 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #14213D; }
+.w { position: absolute; inset: 0; transform-origin: 540px 760px; }
+.kick { position: absolute; left: 90px; top: 214px; font: 700 40px/1 Inter; color: #14213D; opacity: .62; white-space: nowrap; }
+.ttl { position: absolute; left: 84px; top: 268px; font: 900 128px/1 Inter; letter-spacing: -0.035em; white-space: nowrap; }
+.sub { position: absolute; left: 90px; top: 1168px; width: 900px; font: 700 44px/1.25 Inter; }
+.big { position: absolute; right: -30px; top: 1270px; font: 900 760px/1 Inter; color: #14213D; opacity: .07; letter-spacing: -0.06em; }
+.pn { position: absolute; background: #F3EBDD; border: 4px solid #14213D; border-radius: 18px; box-shadow: 0 10px 0 rgba(20,33,61,.12); }
+.lb { position: absolute; font: 700 34px/1 Inter; white-space: nowrap; }
+.dot { position: absolute; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: #00C46A; z-index: 50; }
+.g { background: linear-gradient(transparent 64%, #00C46A 64%, #00C46A 92%, transparent 92%); }
+.gpu { position: absolute; width: 300px; height: 170px; }
+.gpu .die { position: absolute; left: 70px; top: 26px; width: 160px; height: 110px; background: #14213D; border-radius: 10px; }
+.gpu .cell { position: absolute; width: 30px; height: 22px; border-radius: 4px; background: #2B3B60; }
+.gpu .gl { position: absolute; left: 22px; top: 62px; font: 900 30px/1 Inter; }
+.tok { position: absolute; width: 56px; height: 40px; border-radius: 8px; background: #14213D; }
+
+.lbl { position: absolute; font: 700 34px/1.25 Inter; white-space: nowrap; }
+.pnl { position: absolute; background: #F3EBDD; border: 4px solid #14213D; border-radius: 18px; box-shadow: 0 10px 0 rgba(20,33,61,.12); }
+.chip { position: absolute; padding: 12px 22px; border-radius: 14px; font: 900 34px/1 Inter; white-space: nowrap; }
+.eq { position: absolute; font: 900 64px/1 Inter; letter-spacing: -0.02em; white-space: nowrap; }
+.bar { position: absolute; height: 64px; border-radius: 12px; transform-origin: 0 50%; }
+.red { color: #D9442B; }
+/* the pyramid map */
+.pm-a { position: absolute; left: 90px; top: 420px; padding: 10px 20px; border-radius: 12px; background: #14213D; color: #E6D8BF; font: 900 30px/1 Inter; white-space: nowrap; }
+.pm-k { position: absolute; top: 478px; width: 214px; padding: 10px 0; border-radius: 12px; border: 3px solid #14213D; background: #F3EBDD; font: 700 28px/1 Inter; text-align: center; white-space: nowrap; }
+.pm-k.on { background: #00C46A; }
+
+#hook-l1, #hook-l2 { position: absolute; left: 84px; font: 900 104px/1 Inter; letter-spacing: -0.035em; white-space: nowrap; }
+#hook-l1 { top: 230px; } #hook-l2 { top: 360px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="hook-w" class="w">
+<div id="hook-l1">Same prompt.</div>
+      <div id="hook-l2">New <span class="g">answer.</span></div>
+      <div id="hook-a" class="pnl" style="left:90px;top:560px;width:430px;height:420px">
+        <div class="lbl" style="left:26px;top:24px">Run 1</div>
+        <div class="lbl" style="left:26px;top:90px;opacity:.7;font-size:30px">same prompt</div>
+        <div class="lbl" style="left:26px;top:150px;opacity:.7;font-size:28px">temp 0 · same seed</div>
+        <div class="lbl" style="left:26px;top:250px;font-size:30px">output:</div>
+        <div id="hook-a-o" class="chip" style="left:26px;top:300px;background:#14213D;color:#F3EBDD">The story of…</div></div>
+      <div id="hook-b" class="pnl" style="left:560px;top:560px;width:430px;height:420px">
+        <div class="lbl" style="left:26px;top:24px">Run 2</div>
+        <div class="lbl" style="left:26px;top:90px;opacity:.7;font-size:30px">same prompt</div>
+        <div class="lbl" style="left:26px;top:150px;opacity:.7;font-size:28px">temp 0 · same seed</div>
+        <div class="lbl" style="left:26px;top:250px;font-size:30px">output:</div>
+        <div id="hook-b-o" class="chip" style="left:26px;top:300px;background:#14213D;color:#F3EBDD">The genesis of…</div></div>
+      <div class="lbl" style="left:90px;top:1020px;opacity:.62;font-size:30px">example: paper figure, DeepSeek V3.1 at temperature 0</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+tl.fromTo("#hook-b-o", { backgroundColor: "#14213D" }, { backgroundColor: "#D9442B", duration: 0.25 }, 2.95);
+    tl.to("#hook-b-o", { scale: 1.1, duration: 0.18, yoyo: true, repeat: 1 }, 3.0);
+    tl.to("#hook-w", { scale: 6, opacity: 0, duration: 0.5, ease: "power2.in" }, 3.63);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,62 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #14213D; }
+.w { position: absolute; inset: 0; transform-origin: 540px 760px; }
+.kick { position: absolute; left: 90px; top: 214px; font: 700 40px/1 Inter; color: #14213D; opacity: .62; white-space: nowrap; }
+.ttl { position: absolute; left: 84px; top: 268px; font: 900 128px/1 Inter; letter-spacing: -0.035em; white-space: nowrap; }
+.sub { position: absolute; left: 90px; top: 1168px; width: 900px; font: 700 44px/1.25 Inter; }
+.big { position: absolute; right: -30px; top: 1270px; font: 900 760px/1 Inter; color: #14213D; opacity: .07; letter-spacing: -0.06em; }
+.pn { position: absolute; background: #F3EBDD; border: 4px solid #14213D; border-radius: 18px; box-shadow: 0 10px 0 rgba(20,33,61,.12); }
+.lb { position: absolute; font: 700 34px/1 Inter; white-space: nowrap; }
+.dot { position: absolute; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: #00C46A; z-index: 50; }
+.g { background: linear-gradient(transparent 64%, #00C46A 64%, #00C46A 92%, transparent 92%); }
+.gpu { position: absolute; width: 300px; height: 170px; }
+.gpu .die { position: absolute; left: 70px; top: 26px; width: 160px; height: 110px; background: #14213D; border-radius: 10px; }
+.gpu .cell { position: absolute; width: 30px; height: 22px; border-radius: 4px; background: #2B3B60; }
+.gpu .gl { position: absolute; left: 22px; top: 62px; font: 900 30px/1 Inter; }
+.tok { position: absolute; width: 56px; height: 40px; border-radius: 8px; background: #14213D; }
+
+.lbl { position: absolute; font: 700 34px/1.25 Inter; white-space: nowrap; }
+.pnl { position: absolute; background: #F3EBDD; border: 4px solid #14213D; border-radius: 18px; box-shadow: 0 10px 0 rgba(20,33,61,.12); }
+.chip { position: absolute; padding: 12px 22px; border-radius: 14px; font: 900 34px/1 Inter; white-space: nowrap; }
+.eq { position: absolute; font: 900 64px/1 Inter; letter-spacing: -0.02em; white-space: nowrap; }
+.bar { position: absolute; height: 64px; border-radius: 12px; transform-origin: 0 50%; }
+.red { color: #D9442B; }
+/* the pyramid map */
+.pm-a { position: absolute; left: 90px; top: 420px; padding: 10px 20px; border-radius: 12px; background: #14213D; color: #E6D8BF; font: 900 30px/1 Inter; white-space: nowrap; }
+.pm-k { position: absolute; top: 478px; width: 214px; padding: 10px 0; border-radius: 12px; border: 3px solid #14213D; background: #F3EBDD; font: 700 28px/1 Inter; text-align: center; white-space: nowrap; }
+.pm-k.on { background: #00C46A; }
+
+.p1-n { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: #3E5280; color: #F3EBDD; font: 900 36px/80px Inter; text-align: center; }
+#p1-inc { position: absolute; left: 640px; top: 690px; padding: 12px 24px; border: 6px solid #D9442B; border-radius: 14px; color: #D9442B; font: 900 52px/1 Inter; transform: rotate(-6deg); }
+  </style>
+  <div id="root" data-composition-id="p1" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="p1-w" class="w">
+<div id="p1-big" class="big" data-layout-ignore>B</div>
+      <div id="p1-kick" class="kick">Point 1 of 4</div>
+      <div id="p1-ttl" class="ttl" style="font-size:104px">Not just <span class="g">floats</span></div>
+      <div class="pm-a">Answer: batch invariance</div><div class="pm-k on" style="left:90px">1 · Myth</div><div class="pm-k" style="left:319px">2 · Culprit</div><div class="pm-k" style="left:548px">3 · Flip</div><div class="pm-k" style="left:777px">4 · Fix</div>
+      <div id="p1-eq" class="eq" style="left:90px;top:580px">(a + b) + c ≠ a + (b + c)</div>
+      <div id="p1-l1" class="lbl" style="left:90px;top:690px">order of additions changes the result</div>
+      <div id="p1-incw"><div id="p1-inc">incomplete</div></div>
+      <div class="p1-n" style="left:120px;top:860px">a</div><div class="p1-n" style="left:220px;top:860px">b</div><div class="p1-n" style="left:320px;top:860px">c</div><div class="p1-n" style="left:420px;top:860px">d</div>
+      <div id="p1-l2" class="lbl" style="left:560px;top:870px">fixed order, every run</div>
+      <div id="p1-ok" class="chip" style="left:560px;top:950px;background:#00C46A">run 1 = run 2</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+tl.fromTo("#p1-w", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0);
+    tl.fromTo("#p1-kick", { opacity: 0 }, { opacity: 0.62, duration: 0.3 }, 0.15);
+    tl.fromTo("#p1-ttl", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.inOut" }, 0.3);
+    tl.fromTo("#p1-eq", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.inOut" }, 1.7);
+    tl.fromTo("#p1-l1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.inOut" }, 4.6);
+    tl.to("#p1-eq", { color: "#D9442B", duration: 0.25, yoyo: true, repeat: 1, repeatDelay: 0.5 }, 6.6);
+    tl.fromTo("#p1-incw", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.0, ease: "back.out(1.8)" }, 8.6);
+    tl.fromTo(".p1-n", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.12, ease: "back.out(1.6)" }, 10.0);
+    tl.fromTo("#p1-l2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power3.inOut" }, 10.4);
+    tl.fromTo("#p1-ok", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.0, ease: "back.out(1.8)" }, 12.6);
+    tl.to("#p1-w", { scale: 6, opacity: 0, duration: 0.5, ease: "power2.in" }, 14.4);
+    window.__timelines["p1"] = tl;
+  </script>
+</template>
