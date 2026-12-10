@@ -133,20 +133,20 @@ S["q"] = scene("q", CSS + "#q-t { position: absolute; left: 84px; top: 600px; wi
 # 5 answer (apex) ---------------------------------------------------------------------------------
 S["ans"] = scene("ans", CSS + """
 #ans-card { position: absolute; left: 90px; top: 480px; width: 900px; padding: 40px; border-radius: 24px; background: #14213D; color: #E6D8BF; }
-#ans-big { font: 900 120px/1 Inter; letter-spacing: -0.04em; color: #00C46A; }
+#ans-hd { font: 900 120px/1 Inter; letter-spacing: -0.04em; color: #00C46A; }
 #ans-l1 { font: 700 44px/1.3 Inter; margin-top: 24px; }
 #ans-fix { position: absolute; left: 90px; top: 960px; padding: 18px 30px; border-radius: 16px; background: #00C46A; font: 900 52px/1 Inter; }
 """, f"""
       {BB("ans")}
       <div id="ans-kick" class="kick">The answer</div>
-      <div id="ans-card"><div id="ans-big">Batching.</div><div id="ans-l1">Your result depends on which other requests it’s batched with.</div></div>
+      <div id="ans-card"><div id="ans-hd">Batching.</div><div id="ans-l1">Your result depends on which other requests it’s batched with.</div></div>
       <div id="ans-fix">Fix: batch-invariant kernels</div>
 """, f"""
     {ENTER("ans")}
     {KICK("ans")}
     tl.fromTo("#ans-card", {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }}, 0.1);
     {CLIP("#ans-l1", 1.0, 0.6)}
-    tl.to("#ans-big", {{ scale: 1.06, transformOrigin: "0% 50%", duration: 0.2, yoyo: true, repeat: 1 }}, 3.0);
+    tl.to("#ans-hd", {{ scale: 1.06, transformOrigin: "0% 50%", duration: 0.2, yoyo: true, repeat: 1 }}, 3.0);
     {POP("#ans-fix", 4.9)}
     {EXIT("ans", X("ans"))}
 """)

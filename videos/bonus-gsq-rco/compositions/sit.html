@@ -1,0 +1,55 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #14213D; }
+.w { position: absolute; inset: 0; transform-origin: 540px 760px; }
+.kick { position: absolute; left: 90px; top: 214px; font: 700 40px/1 Inter; color: #14213D; opacity: .62; white-space: nowrap; }
+.ttl { position: absolute; left: 84px; top: 268px; font: 900 128px/1 Inter; letter-spacing: -0.035em; white-space: nowrap; }
+.sub { position: absolute; left: 90px; top: 1168px; width: 900px; font: 700 44px/1.25 Inter; }
+.big { position: absolute; right: -30px; top: 1270px; font: 900 760px/1 Inter; color: #14213D; opacity: .07; letter-spacing: -0.06em; }
+.pn { position: absolute; background: #F3EBDD; border: 4px solid #14213D; border-radius: 18px; box-shadow: 0 10px 0 rgba(20,33,61,.12); }
+.lb { position: absolute; font: 700 34px/1 Inter; white-space: nowrap; }
+.dot { position: absolute; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: #00C46A; z-index: 50; }
+.g { background: linear-gradient(transparent 64%, #00C46A 64%, #00C46A 92%, transparent 92%); }
+.gpu { position: absolute; width: 300px; height: 170px; }
+.gpu .die { position: absolute; left: 70px; top: 26px; width: 160px; height: 110px; background: #14213D; border-radius: 10px; }
+.gpu .cell { position: absolute; width: 30px; height: 22px; border-radius: 4px; background: #2B3B60; }
+.gpu .gl { position: absolute; left: 22px; top: 62px; font: 900 30px/1 Inter; }
+.tok { position: absolute; width: 56px; height: 40px; border-radius: 8px; background: #14213D; }
+
+.lbl { position: absolute; font: 700 34px/1.25 Inter; white-space: nowrap; }
+.pnl { position: absolute; background: #F3EBDD; border: 4px solid #14213D; border-radius: 18px; box-shadow: 0 10px 0 rgba(20,33,61,.12); }
+.chip { position: absolute; padding: 12px 22px; border-radius: 14px; font: 900 34px/1 Inter; white-space: nowrap; }
+.eq { position: absolute; font: 900 64px/1 Inter; letter-spacing: -0.02em; white-space: nowrap; }
+.nv { background: #14213D; color: #E6D8BF; }
+.gr { background: #00C46A; color: #14213D; }
+.rd { background: #F6D5CE; color: #14213D; border: 4px solid #D9442B; }
+.cell { position: absolute; border-radius: 6px; }
+/* the pyramid map */
+.pm-a { position: absolute; left: 90px; top: 420px; padding: 10px 20px; border-radius: 12px; background: #14213D; color: #E6D8BF; font: 900 30px/1 Inter; white-space: nowrap; }
+.pm-k { position: absolute; top: 478px; width: 214px; padding: 10px 0; border-radius: 12px; border: 3px solid #14213D; background: #F3EBDD; font: 700 28px/1 Inter; text-align: center; white-space: nowrap; }
+.pm-k.on { background: #00C46A; }
+  </style>
+  <div id="root" data-composition-id="sit" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="sit-w" class="w">
+<div id="sit-big" class="big" data-layout-ignore>B</div>
+      <div id="sit-kick" class="kick">The situation</div>
+      <div id="sit-ttl" class="ttl" style="font-size:112px">Fewer <span class="g">bits</span></div>
+      <div class="lbl" style="left:90px;top:490px;opacity:.62">bits per weight</div>
+      <div class="lbl" style="left:90px;top:564px">16-bit</div><div id="sit-r16"><div class="cell" style="left:300px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:346px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:392px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:438px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:484px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:530px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:576px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:622px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:668px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:714px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:760px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:806px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:852px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:898px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:944px;top:560px;width:38px;height:48px;background:#14213D"></div><div class="cell" style="left:990px;top:560px;width:38px;height:48px;background:#14213D"></div></div><div class="lbl" style="left:90px;top:654px">4-bit</div><div id="sit-r4"><div class="cell" style="left:300px;top:650px;width:38px;height:48px;background:#576A99"></div><div class="cell" style="left:346px;top:650px;width:38px;height:48px;background:#576A99"></div><div class="cell" style="left:392px;top:650px;width:38px;height:48px;background:#576A99"></div><div class="cell" style="left:438px;top:650px;width:38px;height:48px;background:#576A99"></div></div><div class="lbl" style="left:90px;top:744px">3-bit</div><div id="sit-r3"><div class="cell" style="left:300px;top:740px;width:38px;height:48px;background:#576A99"></div><div class="cell" style="left:346px;top:740px;width:38px;height:48px;background:#576A99"></div><div class="cell" style="left:392px;top:740px;width:38px;height:48px;background:#576A99"></div></div><div class="lbl" style="left:90px;top:834px">2-bit</div><div id="sit-r2"><div class="cell" style="left:300px;top:830px;width:38px;height:48px;background:#576A99"></div><div class="cell" style="left:346px;top:830px;width:38px;height:48px;background:#576A99"></div></div>
+      <div id="sit-math" class="lbl" style="left:90px;top:940px">27B weights × 16 bits ≈ 54 GB</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+tl.fromTo("#sit-w", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0);
+    tl.fromTo("#sit-kick", { opacity: 0 }, { opacity: 0.62, duration: 0.3 }, 0.15);
+    tl.fromTo("#sit-ttl", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.inOut" }, 0.2);
+    tl.fromTo("#sit-r16 .cell", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.03, ease: "back.out(2)" }, 1.8);
+    tl.fromTo("#sit-math", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.inOut" }, 3.0);
+    tl.fromTo("#sit-r4 .cell", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.04 }, 5.2);
+    tl.fromTo("#sit-r3 .cell", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.04 }, 5.8);
+    tl.fromTo("#sit-r2 .cell", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.04 }, 6.2);
+    tl.to("#sit-w", { scale: 6, opacity: 0, duration: 0.5, ease: "power2.in" }, 6.53);
+    window.__timelines["sit"] = tl;
+  </script>
+</template>

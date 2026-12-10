@@ -134,3 +134,17 @@ The answer always comes before the reasoning.
 9. **3 · Tiny difference, different token:** When two tokens score almost the same, that tiny difference can flip which one is picked, and the rest of the answer goes a different way.
 10. **4 · The fix:** Make three operations batch-invariant: RMSNorm, matrix multiplication, and attention. Same order, every time, so your result doesn't depend on who shares the batch.
 11. **Close:** Deterministic output is about batch invariance, not just temperature. This research is by Horace He and Thinking Machines Lab. Follow for more.
+
+## Bonus 2 — GSQ + RCO: spend bits where they matter
+Say "Das" as "dahs", ISTA letter by letter (I-S-T-A), Qwen as "kwen", Riemannian as "ree-MAH-nee-an".
+1. **C (hook):** Shrink a model too hard, and it stops making sense.
+2. **Intro:** Hi, I'm Vineeth, a senior AI architect and tech lead.
+3. **S:** Models store each weight at sixteen bits. Quantization stores it in fewer: four, three, even two.
+4. **C:** Done carelessly, tiny rounding errors compound across billions of calculations, and the model can't reason.
+5. **Q:** So which weights can you squeeze, and which ones break the model?
+6. **A:** Spend bits where they matter. GSQ measures each weight, and RCO spends a fixed size budget across the whole model.
+7. **1 · Measure:** Step one: GSQ, Gumbel Softmax Quantization. For each weight, it tries two, three, or four bits, and learns which keeps it closest to its original value.
+8. **2 · Spend:** Step two: RCO, Riemannian Constrained Optimization. It spends a fixed size budget: sensitive tensors get more bits, tolerant ones fewer, landing on an exact target, like eleven point eight gigabytes.
+9. **3 · Result:** Das Lab calls the result task lossless: not identical, but about the same on real benchmarks. In one test, a quantized twenty-seven billion parameter Qwen still reasoned, wrote working code, and caught a hidden SQL bug.
+10. **4 · The catch:** The catch: more compute up front. And low-resource languages came out barely coherent, though the original model struggled there too.
+11. **Close:** So: spend bits where they matter. This research is from Das Lab at ISTA, the team behind GPTQ. Follow for more.
